@@ -154,11 +154,11 @@ resource "aws_db_instance" "db" {
       error_message = "SQL Server Express does not support Multi-AZ."
     }
     precondition {
-      condition     = !var.manage_master_user_password && var.password == null
+      condition     = var.manage_master_user_password || var.password != null
       error_message = "password conflicts with RDS-managed credentials."
     }
     precondition {
-      condition     = var.master_user_secret_kms_key_id == null && var.manage_master_user_password
+      condition     = (var.master_user_secret_kms_key_id == null) == var.manage_master_user_password
       error_message = "A managed-secret KMS key requires managed credentials."
     }
     precondition {
