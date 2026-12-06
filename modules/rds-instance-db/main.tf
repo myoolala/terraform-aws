@@ -3,8 +3,8 @@ locals {
   # Multiple entries require an explicit selection; checked below.
   config_key               = var.selected_config != null ? var.selected_config : keys(var.configs)[0]
   config                   = var.configs[local.config_key]
-  generate_password        = !var.manage_master_user_password && nonsensitive(var.password == null) && var.db_image == null
-  create_connection_secret = !var.manage_master_user_password && (var.db_image == null || nonsensitive(var.password != null))
+  generate_password        = var.manage_master_user_password && nonsensitive(var.password == null) && var.db_image == null
+  create_connection_secret = var.manage_master_user_password && (var.db_image == null || nonsensitive(var.password != null))
   admin_password           = var.manage_master_user_password ? null : (var.password != null ? var.password : (local.generate_password ? random_string.default_pw[0].result : null))
 }
 
@@ -154,11 +154,11 @@ resource "aws_db_instance" "db" {
       error_message = "SQL Server Express does not support Multi-AZ."
     }
     precondition {
-      condition     = !var.manage_master_user_password || var.password == null
+      condition     = !var.manage_master_user_password && var.password == null
       error_message = "password conflicts with RDS-managed credentials."
     }
     precondition {
-      condition     = var.master_user_secret_kms_key_id == null || var.manage_master_user_password
+      condition     = var.master_user_secret_kms_key_id == null && var.manage_master_user_password
       error_message = "A managed-secret KMS key requires managed credentials."
     }
     precondition {
