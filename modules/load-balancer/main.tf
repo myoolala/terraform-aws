@@ -129,7 +129,7 @@ resource "aws_lb" "ingress" {
     for_each = var.access_logs != null ? [1] : []
 
     content {
-      bucket  = local.create_app_log_bucket ? module.application_logs_bucket[0].id : var.access_logs.bucket
+      bucket  = local.create_app_log_bucket ? module.application_logs_bucket[0].id : var.access_logs.s3_bucket
       enabled = var.access_logs.enabled
       prefix  = var.access_logs.prefix
     }
