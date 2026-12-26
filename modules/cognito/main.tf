@@ -31,4 +31,13 @@ resource "aws_cognito_user_pool_client" "userpool_client" {
   allowed_oauth_flows                  = var.client_config.allowed_oauth_flows
   allowed_oauth_scopes                 = var.client_config.allowed_oauth_scopes
   supported_identity_providers         = var.client_config.supported_identity_providers
+  access_token_validity                = split(" ", var.token_validity_config.access)[0]
+  id_token_validity                    = split(" ", var.token_validity_config.id)[0]
+  refresh_token_validity               = split(" ", var.token_validity_config.refresh)[0]
+
+  token_validity_units {
+    access_token  = split(" ", var.token_validity_config.access)[1]
+    id_token      = split(" ", var.token_validity_config.id)[1]
+    refresh_token = split(" ", var.token_validity_config.refresh)[1]
+  }
 }

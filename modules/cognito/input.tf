@@ -42,6 +42,17 @@ variable "domain" {
   default     = null
 }
 
+variable "token_validity_config" {
+  type = object({
+    access = optional(string, "1 hours")
+    id = optional(string, "1 hours")
+    refresh = optional(string, "1 days")
+  })
+  description = "Configuration units for the access, id, refresh tokens"
+  default = {
+  }
+}
+
 variable "tags" {
   type        = map(string)
   description = "Default tags to apply to the resources"
