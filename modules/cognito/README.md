@@ -51,7 +51,7 @@ No requirements.
 | <a name="input_domain"></a> [domain](#input\_domain) | Domain to add to the pool if there is one. If you want a FQDN, leave null and manually create | `string` | `null` | no |
 | <a name="input_groups"></a> [groups](#input\_groups) | List of groups to create along side the Cognito User Pool | <pre>list(object({<br/>    name        = string<br/>    description = string<br/>    precidence  = optional(number, 100)<br/>    role_arn    = optional(string, null)<br/>    # permissions = optional(string, null)<br/>  }))</pre> | `[]` | no |
 | <a name="input_tags"></a> [tags](#input\_tags) | Default tags to apply to the resources | `map(string)` | `{}` | no |
-| <a name="input_token_validity_config"></a> [token\_validity\_config](#input\_token\_validity\_config) | Configuration units for the access, id, refresh tokens | <pre>object({<br/>    access = optional(string, "1 hours")<br/>    id = optional(string, "1 hours")<br/>    refresh = optional(string, "1 days")<br/>  })</pre> | `{}` | no |
+| <a name="input_token_validity_config"></a> [token\_validity\_config](#input\_token\_validity\_config) | Configuration units for the access, id, refresh tokens | <pre>object({<br/>    access = optional(string, "60 minutes")<br/>    id = optional(string, "60 minutes")<br/>    refresh = optional(string, "7 days")<br/>  })</pre> | `{}` | no |
 
 ## Outputs
 

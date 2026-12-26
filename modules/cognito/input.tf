@@ -44,9 +44,9 @@ variable "domain" {
 
 variable "token_validity_config" {
   type = object({
-    access = optional(string, "1 hours")
-    id = optional(string, "1 hours")
-    refresh = optional(string, "1 days")
+    access = optional(string, "60 minutes")
+    id = optional(string, "60 minutes")
+    refresh = optional(string, "7 days")
   })
   description = "Configuration units for the access, id, refresh tokens"
   default = {
