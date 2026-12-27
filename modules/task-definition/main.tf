@@ -27,7 +27,10 @@ resource "aws_ecs_task_definition" "service" {
           "awslogs-stream-prefix" = "streaming"
         }
       }
-      secrets = var.secrets
+      secrets = [for v in var.secrets: {
+        name      = v.name
+        valueFrom = "${v.valueFrom}${v.field}"
+      }]
     }
   ])
 

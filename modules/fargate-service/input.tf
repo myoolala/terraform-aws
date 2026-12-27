@@ -75,6 +75,7 @@ variable "existing_secrets" {
     task_def_mapping = optional(list(object({
       name : string
       valueFrom : string
+      field : optional(string, "")
     })), [])
     kms_key_arns = optional(list(string), [])
   })
