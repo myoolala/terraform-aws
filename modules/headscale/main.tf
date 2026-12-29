@@ -1,9 +1,14 @@
 data "aws_caller_identity" "current" {}
 data "aws_region" "current" {}
 
-# SSM parameter for AMI lookup (Amazon Linux 2)
-data "aws_ssm_parameter" "amzn_linux_2" {
-  name = "/aws/service/ami-amazon-linux-2/latest/amzn2-ami-hvm-x86_64-gp2"
+# AMI lookup (Amazon Linux 2)
+data "aws_ami" "amzn_linux_2" {
+  most_recent = true
+  owners      = ["amazon"]
+  filter {
+    name   = "name"
+    values = ["amzn2-ami-hvm-*-x86_64-ebs"]
+  }
 }
 
 locals {
@@ -55,12 +60,12 @@ module "asg" {
   source = "../asg-service"
 
   name          = var.name
-  ami           = var.ami_id != "" ? var.ami_id : data.aws_ssm_parameter.amzn_linux_2.value
+  ami           = var.ami_id != "" ? var.ami_id : data.aws_ami.amzn_linux_2.id
   instance_type = var.instance_type
 
   network = {
     vpc     = var.vpc_id
-    subnets = [var.subnet_id]
+    subnets = var.subnet_ids
 
     # No SSH ingress - use SSM for access
     ingresses = []

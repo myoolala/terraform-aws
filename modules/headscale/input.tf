@@ -8,9 +8,9 @@ variable "vpc_id" {
   description = "VPC ID where the instance will be deployed"
 }
 
-variable "subnet_id" {
-  type        = string
-  description = "Subnet ID where the instance will be deployed"
+variable "subnet_ids" {
+  type        = list(string)
+  description = "Subnet ID's where the instance will be deployed"
 }
 
 variable "instance_type" {

@@ -82,14 +82,14 @@ module "headscale_lead" {
 
 | Name | Version |
 |------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | ~> 5.0 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 6.0 |
 
 ## Requirements
 
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0.0 |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~> 5.0 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 6.0 |
 
 ## Inputs
 
@@ -97,7 +97,7 @@ module "headscale_lead" {
 |------|-------------|------|---------|:--------:|
 | <a name="input_headscale_auth_key"></a> [headscale\_auth\_key](#input\_headscale\_auth\_key) | HeadScale auth key for joining the tailnet | `string` | n/a | yes |
 | <a name="input_name"></a> [name](#input\_name) | Name for the headscale lead server | `string` | n/a | yes |
-| <a name="input_subnet_id"></a> [subnet\_id](#input\_subnet\_id) | Subnet ID where the instance will be deployed | `string` | n/a | yes |
+| <a name="input_subnet_ids"></a> [subnet\_ids](#input\_subnet\_ids) | Subnet ID's where the instance will be deployed | `list(string)` | n/a | yes |
 | <a name="input_vpc_id"></a> [vpc\_id](#input\_vpc\_id) | VPC ID where the instance will be deployed | `string` | n/a | yes |
 | <a name="input_ami_id"></a> [ami\_id](#input\_ami\_id) | AMI ID to use for the instance (defaults to Amazon Linux 2) | `string` | `""` | no |
 | <a name="input_dns"></a> [dns](#input\_dns) | Optional DNS configuration to update a Route53 record with the instance's public IP | <pre>object({<br/>    hosted_zone = string<br/>    fqdn        = string<br/>  })</pre> | `null` | no |
@@ -111,7 +111,5 @@ module "headscale_lead" {
 
 | Name | Description |
 |------|-------------|
-| <a name="output_asg_id"></a> [asg\_id](#output\_asg\_id) | The autoscaling group ID |
-| <a name="output_instance_id"></a> [instance\_id](#output\_instance\_id) | The instance ID of the lead server |
-| <a name="output_security_group_id"></a> [security\_group\_id](#output\_security\_group\_id) | The security group ID |
+| <a name="output_asg"></a> [asg](#output\_asg) | The autoscaling group service |
 <!-- END_TF_DOCS -->
