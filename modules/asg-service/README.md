@@ -103,5 +103,6 @@ No requirements.
 
 | Name | Description |
 |------|-------------|
-| <a name="output_cname_target"></a> [cname\_target](#output\_cname\_target) | DNS CNAME target to use to reach the service |  
+| <a name="output_cname_target"></a> [cname\_target](#output\_cname\_target) | DNS CNAME target to use to reach the service |
+| <a name="output_sg"></a> [sg](#output\_sg) | ID of the security group created |  
 <!-- END_TF_DOCS -->
