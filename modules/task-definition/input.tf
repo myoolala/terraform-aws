@@ -62,6 +62,7 @@ variable "secrets" {
   type = list(object({
     name      = string
     valueFrom = string
+    field     = optional(string, "")
   }))
   default     = []
   description = "Secrets to load into the container's environment"
