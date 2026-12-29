@@ -31,6 +31,7 @@ No requirements.
 | <a name="input_make_new_lambda_bucket"></a> [make\_new\_lambda\_bucket](#input\_make\_new\_lambda\_bucket) | Check whether to create a new api code bucket or use an existing one | `bool` | `true` | no |
 | <a name="input_protocol"></a> [protocol](#input\_protocol) | Protocol for the lambda api | `string` | `"HTTP"` | no |
 | <a name="input_secrets"></a> [secrets](#input\_secrets) | List of secrets to attach to the service | `list(map(string))` | `[]` | no |
+| <a name="input_tags"></a> [tags](#input\_tags) | Default tags to apply to all resources in the module | `map(string)` | `{}` | no |
 
 ## Outputs
 

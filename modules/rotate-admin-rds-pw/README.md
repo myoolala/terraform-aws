@@ -45,6 +45,7 @@ module "rotate_pw" {
 | <a name="input_existing_code"></a> [existing\_code](#input\_existing\_code) | If set, use an existing Lambda layer ARN or a path to a zip file. | `string` | `null` | no |
 | <a name="input_log_level"></a> [log\_level](#input\_log\_level) | Logging level. | `string` | `"INFO"` | no |
 | <a name="input_schedule"></a> [schedule](#input\_schedule) | Optional cron or rate expression to schedule automatic invocation of the lambda function. | `string` | `"rate(30 days)"` | no |
+| <a name="input_tags"></a> [tags](#input\_tags) | Default tags to apply to all resources in the module | `map(string)` | `{}` | no |
 | <a name="input_vpc_config"></a> [vpc\_config](#input\_vpc\_config) | VPC configuration for the Lambda. | <pre>object({<br/>    id              = string<br/>    subnets         = list(string)<br/>    security_groups = optional(list(string))<br/>  })</pre> | `null` | no |
 
 ## Outputs

@@ -43,6 +43,7 @@ module "rotate_smtp" {
 | <a name="input_secretsmanager_secret"></a> [secretsmanager\_secret](#input\_secretsmanager\_secret) | Secrets Manager secret ARN to store the credentials. Optional | `string` | `null` | no |
 | <a name="input_sns_topic"></a> [sns\_topic](#input\_sns\_topic) | SNS topic ARN to publish error messages. Optional | `string` | `null` | no |
 | <a name="input_ssm_parameter"></a> [ssm\_parameter](#input\_ssm\_parameter) | SSM Parameter Store paths to store the credentials. Optional | `string` | `null` | no |
+| <a name="input_tags"></a> [tags](#input\_tags) | Default tags to apply to all resources in the module | `map(string)` | `{}` | no |
 | <a name="input_timeout"></a> [timeout](#input\_timeout) | Max allowed run time for the lambda | `number` | `60` | no |
 | <a name="input_vpc_config"></a> [vpc\_config](#input\_vpc\_config) | VPC configuration for the Lambda. | <pre>object({<br/>    id              = string<br/>    subnets         = list(string)<br/>    security_groups = optional(list(string))<br/>  })</pre> | `null` | no |
 

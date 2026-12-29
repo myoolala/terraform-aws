@@ -22,6 +22,7 @@ No requirements.
 | <a name="input_domain"></a> [domain](#input\_domain) | Domain(s) for the cert to be attached to | `string` | `null` | no |
 | <a name="input_hosted_zone"></a> [hosted\_zone](#input\_hosted\_zone) | Hosted zone to use for DNS verification, if applicable | `string` | `null` | no |
 | <a name="input_private"></a> [private](#input\_private) | Is the hosted zone public if appplicable | `string` | `null` | no |
+| <a name="input_tags"></a> [tags](#input\_tags) | Default tags to apply to all resources in the module | `map(string)` | `{}` | no |
 
 ## Outputs
 

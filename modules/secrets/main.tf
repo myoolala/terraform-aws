@@ -32,7 +32,10 @@ resource "aws_kms_key" "key" {
       }
     ]
   })
+
+  tags = var.tags
 }
+
 
 resource "aws_secretsmanager_secret" "secret" {
   count = length(var.secrets)
@@ -55,7 +58,10 @@ resource "aws_secretsmanager_secret" "secret" {
   name                    = var.secrets[count.index].name
   kms_key_id              = var.create_new_key ? aws_kms_key.key[0].key_id : var.kms_key_id
   recovery_window_in_days = var.recovery_window
+
+  tags = var.tags
 }
+
 
 resource "aws_secretsmanager_secret_version" "secret" {
   count = length(var.secrets)

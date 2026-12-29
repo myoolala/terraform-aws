@@ -65,6 +65,7 @@ LIMIT 100;
 | <a name="input_partition_keys"></a> [partition\_keys](#input\_partition\_keys) | Parition keys to attach to the table | <pre>list(object({<br/>    name = string<br/>    type = optional(string, "string")<br/>  }))</pre> | <pre>[<br/>  {<br/>    "name": "account"<br/>  },<br/>  {<br/>    "name": "region"<br/>  },<br/>  {<br/>    "name": "year"<br/>  },<br/>  {<br/>    "name": "month"<br/>  },<br/>  {<br/>    "name": "day"<br/>  }<br/>]</pre> | no |
 | <a name="input_ser_de_info_regex"></a> [ser\_de\_info\_regex](#input\_ser\_de\_info\_regex) | Primary regex used to parse the logs. This would probably change with a WAF attached to the ALB | `string` | `"([^ ]+) ([^ ]+) ([^ ]+) ([^: ]+):([0-9]+) ([^ ]+)(?::([0-9]+))? ([^ ]+) ([^ ]+) ([^ ]+) ([^ ]+) ([^ ]+) ([^ ]+) ([^ ]+) \"([^ ]+) ([^\"]*) ([^ ]+)\" \"([^\"]*)\" ([^ ]+) ([^ ]+) ([^ ]+) \"([^\"]*)\" \"([^\"]*)\" \"([^\"]*)\" ([^ ]+) ([^ ]+) \"([^\"]*)\" \"([^\"]*)\" \"([^\"]*)\" \"([^\"]*)\" \"([^\"]*)\" \"([^\"]*)\" \"([^\"]*)\" ([^ ]+) \"([^\"]*)\" \"([^\"]*)\" \"([^\"]*)\""` | no |
 | <a name="input_table_name"></a> [table\_name](#input\_table\_name) | Glue table name. | `string` | `"alb_access_logs"` | no |
+| <a name="input_tags"></a> [tags](#input\_tags) | Default tags to apply to all resources in the module | `map(string)` | `{}` | no |
 
 ## Outputs
 

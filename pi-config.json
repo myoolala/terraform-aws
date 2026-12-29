@@ -1,0 +1,57 @@
+{
+  "$schema": ".pi/pi-config.schema.json",
+  "knowledgeBase": "docs/knowledge/index.md",
+  "defaultMode": "affected",
+  "concurrency": 1,
+  "tests": [
+    {
+      "name": "working-tree",
+      "command": ["git", "diff", "--check"]
+    },
+    {
+      "name": "staged",
+      "command": ["git", "diff", "--cached", "--check"]
+    },
+    {
+      "name": "selection",
+      "description": "Check module and example discovery",
+      "command": ["node", "--test", "scripts/terraform-check.test.mjs"]
+    },
+    {
+      "name": "terraform-format",
+      "description": "Check OpenTofu formatting",
+      "paths": ["modules/**/*.tf", "tests/**/*.tf"],
+      "command": ["node", "scripts/terraform-check.mjs", "format"]
+    },
+    {
+      "name": "terraform-validate",
+      "description": "Initialize without a backend and validate modules and consumers",
+      "paths": ["modules/**/*.tf", "tests/**/*.tf"],
+      "command": ["node", "scripts/terraform-check.mjs", "validate"]
+    },
+    {
+      "name": "terragrunt-format",
+      "description": "Check Terragrunt formatting",
+      "paths": ["tests/**/*.hcl"],
+      "command": ["node", "scripts/terraform-check.mjs", "hcl-format"]
+    },
+    {
+      "name": "terragrunt-validate",
+      "description": "Validate Terragrunt examples affected by module or HCL changes",
+      "paths": ["modules/**/*.tf", "tests/**/*.hcl"],
+      "command": ["node", "scripts/terraform-check.mjs", "hcl-validate"]
+    },
+    {
+      "name": "module-docs",
+      "description": "Check generated README tables in scratch copies",
+      "paths": ["modules/**/*.tf", "modules/**/README.md", "modules/**/.terraform-docs.yml"],
+      "command": ["node", "scripts/terraform-check.mjs", "docs"]
+    },
+    {
+      "name": "module-interface",
+      "description": "Detect removed module variables and outputs against HEAD",
+      "paths": ["modules/**/*.tf"],
+      "command": ["node", "scripts/terraform-check.mjs", "interface"]
+    }
+  ]
+}

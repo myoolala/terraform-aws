@@ -134,3 +134,10 @@ variable "code_hash256" {
   description = "SHA256 hash of the input code if there you wish to use terraform to trigger updates when the source code changes"
   default     = null
 }
+
+variable "tags" {
+  type        = map(string)
+  description = "Default tags to apply to all resources in the module"
+  default = {
+  }
+}

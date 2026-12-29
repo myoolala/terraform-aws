@@ -85,6 +85,7 @@ If you still have large wait times as the raw payloads are in excess of 1MB, con
 | <a name="input_environment_vars"></a> [environment\_vars](#input\_environment\_vars) | Environment variables to pass into the lambda | `map(string)` | `null` | no |
 | <a name="input_metrics_config"></a> [metrics\_config](#input\_metrics\_config) | Whether the lambda should create an embbeded metric for the domain that was hit | <pre>object({<br/>    enabled   = bool<br/>    namespace = optional(string, null)<br/>  })</pre> | <pre>{<br/>  "enabled": false<br/>}</pre> | no |
 | <a name="input_sg_config"></a> [sg\_config](#input\_sg\_config) | Existing security group to use if there is one | <pre>object({<br/>    create = bool<br/>    vpc_id = string<br/>    # Default is fine if the lambda is internal but sends responses over the internet,<br/>    # narrow it down when using VPC endpoints<br/>    egress_cidrs = optional(list(string), ["0.0.0.0/0"])<br/>    egress_sgs   = optional(list(string), [])<br/>  })</pre> | <pre>{<br/>  "create": false,<br/>  "vpc_id": null<br/>}</pre> | no |
+| <a name="input_tags"></a> [tags](#input\_tags) | Default tags to apply to all resources in the module | `map(string)` | `{}` | no |
 | <a name="input_vpc_config"></a> [vpc\_config](#input\_vpc\_config) | VPC config to use | <pre>object({<br/>    subnets = list(string)<br/>    sg_ids  = optional(list(string), [])<br/>  })</pre> | `null` | no |
 
 ## Outputs

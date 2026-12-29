@@ -32,6 +32,7 @@ module "credential_rotator" {
   schedule               = var.schedule
   memory                 = var.memory
   timeout                = var.timeout
+  tags                   = var.tags
   environment_vars = merge({
     IAM_USER               = var.iam_user
     SSM_PARAMETER          = var.ssm_parameter != null ? var.ssm_parameter : ""

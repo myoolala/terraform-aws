@@ -49,6 +49,7 @@ module "elastic_beanstalk" {
   environment_name          = "test-env"
   application_version_label = "v1"
 
-  s3_bucket = aws_s3_bucket.test_bucket.bucket
-  s3_key    = aws_s3_object.bundle_obj.key
+  s3_bucket  = aws_s3_bucket.test_bucket.bucket
+  s3_key     = aws_s3_object.bundle_obj.key
+  instance_types = ["t3.micro"]
 }

@@ -58,3 +58,10 @@ variable "visibility_timeout_seconds" {
   description = "Visibility timeout for the queue"
   default     = 30
 }
+
+variable "tags" {
+  type        = map(string)
+  description = "Default tags to apply to all resources in the module"
+  default = {
+  }
+}

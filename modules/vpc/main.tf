@@ -52,9 +52,9 @@ resource "aws_vpc" "main" {
   enable_dns_hostnames                 = var.enable_dns_hostnames
 
 
-  tags = {
+  tags = merge(var.tags, {
     Name = var.name
-  }
+  })
 }
 
 # @TODO: filter these with locals to make a single input
@@ -89,9 +89,9 @@ resource "aws_subnet" "ingress" {
   # enable_resource_name_dns_aaaa_record_on_launch = var.public && var.ingress_subnets[count.index].ipv6_cidr != null
   assign_ipv6_address_on_creation = var.public && var.ingress_subnets[count.index].ipv6_block != null
 
-  tags = {
+  tags = merge(var.tags, {
     Name = "${var.name}-Ingress-${count.index + 1}"
-  }
+  })
 }
 
 resource "aws_subnet" "compute" {
@@ -106,9 +106,9 @@ resource "aws_subnet" "compute" {
   enable_resource_name_dns_aaaa_record_on_launch = var.compute_subnets[count.index].aaaa_record_on_launch
   availability_zone                              = var.compute_subnets[count.index].az
 
-  tags = {
+  tags = merge(var.tags, {
     Name = "${var.name}-Compute-${count.index + 1}"
-  }
+  })
 }
 
 resource "aws_subnet" "other_subnets" {
@@ -123,17 +123,17 @@ resource "aws_subnet" "other_subnets" {
   enable_resource_name_dns_aaaa_record_on_launch = local.other_subnets[count.index].aaaa_record_on_launch
   availability_zone                              = local.other_subnets[count.index].az
 
-  tags = {
+  tags = merge(var.tags, {
     Name = local.other_subnets[count.index].name
-  }
+  })
 }
 
 resource "aws_default_route_table" "primary" {
   default_route_table_id = aws_vpc.main.default_route_table_id
 
-  tags = {
+  tags = merge(var.tags, {
     Name = "${var.name}-default"
-  }
+  })
 }
 
 resource "aws_internet_gateway" "gw" {
@@ -141,9 +141,9 @@ resource "aws_internet_gateway" "gw" {
 
   vpc_id = aws_vpc.main.id
 
-  tags = {
+  tags = merge(var.tags, {
     Name = var.name
-  }
+  })
 }
 
 resource "aws_route" "public_routes_ipv4" {
@@ -175,9 +175,9 @@ resource "aws_route_table" "internal" {
 
   vpc_id = aws_vpc.main.id
 
-  tags = {
+  tags = merge(var.tags, {
     Name = "${var.name}-internal-${var.ingress_subnets[count.index].az}"
-  }
+  })
 }
 
 resource "aws_eip" "nat" {
@@ -187,6 +187,10 @@ resource "aws_eip" "nat" {
     aws_internet_gateway.gw,
     aws_subnet.ingress
   ]
+
+  tags = merge(var.tags, {
+    Name = "${var.name}-nat-${var.ingress_subnets[local.nat_subnet_map[count.index]].az}"
+  })
 }
 
 resource "aws_nat_gateway" "private_internet_access" {
@@ -195,9 +199,9 @@ resource "aws_nat_gateway" "private_internet_access" {
   allocation_id = aws_eip.nat[count.index].id
   subnet_id     = aws_subnet.ingress[local.nat_subnet_map[count.index]].id
 
-  tags = {
+  tags = merge(var.tags, {
     Name = "${var.name}-${var.ingress_subnets[local.nat_subnet_map[count.index]].az}"
-  }
+  })
 
   # To ensure proper ordering, it is recommended to add an explicit dependency
   # on the Internet Gateway for the VPC.
@@ -242,9 +246,9 @@ resource "aws_route" "nat_gateways_ipv4" {
 resource "aws_egress_only_internet_gateway" "private_ipv6_egress" {
   vpc_id = aws_vpc.main.id
 
-  tags = {
+  tags = merge(var.tags, {
     Name = "${var.name}-ipv6-private-egress"
-  }
+  })
 }
 
 resource "aws_route" "private_gateways_ipv6" {
@@ -261,6 +265,10 @@ resource "aws_vpc_endpoint" "gateway_endpoints" {
   vpc_id          = aws_vpc.main.id
   service_name    = "com.amazonaws.${local.region}.${var.gateway_endpoints[count.index]}"
   route_table_ids = concat([aws_default_route_table.primary.id], aws_route_table.internal[*].id)
+
+  tags = merge(var.tags, {
+    Name = "${var.name}-gateway-endpoint-${var.gateway_endpoints[count.index]}"
+  })
 }
 
 ###############################################################################################
@@ -273,6 +281,8 @@ resource "aws_cloudwatch_log_group" "logging" {
   name              = var.flow_logs.log_group != null ? var.flow_logs.log_group : "${var.name}-flow-logs"
   kms_key_id        = var.flow_logs.kms_key_arn != null ? var.flow_logs.kms_key_arn : var.flow_logs.kms_key_alias
   retention_in_days = var.flow_logs.retention_in_days
+
+  tags = var.tags
 }
 
 data "aws_iam_policy_document" "assume_role_logging" {
@@ -293,7 +303,10 @@ resource "aws_iam_role" "logging" {
 
   name               = "${var.name}-flow-logger"
   assume_role_policy = data.aws_iam_policy_document.assume_role_logging.json
+
+  tags = var.tags
 }
+
 
 data "aws_iam_policy_document" "logging" {
   count = var.flow_logs.enabled ? 1 : 0
@@ -361,9 +374,9 @@ resource "aws_flow_log" "this" {
   traffic_type    = var.flow_logs.traffic_type
   vpc_id          = aws_vpc.main.id
 
-  tags = {
+  tags = merge(var.tags, {
     Name = var.name
-  }
+  })
 }
 
 data "aws_security_group" "default" {

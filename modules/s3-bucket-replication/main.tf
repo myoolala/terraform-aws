@@ -2,6 +2,8 @@
 resource "aws_s3_bucket" "backup" {
   provider = aws.backup
   bucket   = var.backup_bucket_name != "" ? var.backup_bucket_name : "${var.source_bucket_name}-backup"
+
+  tags = var.tags
 }
 
 # Optional public access block for backup bucket
@@ -40,6 +42,8 @@ resource "aws_iam_role" "replication_role_primary" {
       }
     }]
   })
+
+  tags = var.tags
 }
 
 # IAM role for replication from backup to primary
@@ -57,6 +61,8 @@ resource "aws_iam_role" "replication_role_backup" {
       }
     }]
   })
+
+  tags = var.tags
 }
 
 # Data source to get source bucket ARN
@@ -106,3 +112,4 @@ resource "aws_s3_bucket_replication_configuration" "backup_to_primary" {
     aws_s3_bucket_versioning.backup    
   ]
 }
+

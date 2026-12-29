@@ -70,3 +70,10 @@ variable "tag_to_search" {
   description = "TAG to query for when running the stop start"
   default     = "ServiceRunSchedule"
 }
+
+variable "tags" {
+  type        = map(string)
+  description = "Default tags to apply to all resources in the module"
+  default = {
+  }
+}

@@ -21,3 +21,10 @@ variable "recovery_window" {
   default     = 7
   description = "Number of days, 0 to 30, to store a deleted secret in order to recover it"
 }
+
+variable "tags" {
+  type        = map(string)
+  description = "Default tags to apply to all resources in the module"
+  default = {
+  }
+}

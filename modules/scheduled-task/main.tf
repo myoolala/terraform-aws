@@ -45,6 +45,7 @@ module "logging_key" {
       }
     ]
   })
+  tags        = var.tags
 }
 
 resource "aws_cloudwatch_log_group" "logs" {
@@ -52,6 +53,8 @@ resource "aws_cloudwatch_log_group" "logs" {
 
   retention_in_days = var.log_retention
   kms_key_id        = var.encrypt_logs.enabled && var.encrypt_logs.existing_key == null ? module.logging_key[0].arn : var.encrypt_logs.existing_key
+
+  tags = var.tags
 }
 
 ###########################################################################
@@ -64,6 +67,7 @@ module "secrets" {
   secrets         = local.secrets_to_create
   create_new_key  = true
   recovery_window = 0
+  tags            = var.tags
 }
 
 ###########################################################################
@@ -84,6 +88,8 @@ resource "aws_ecr_repository" "service_repo" {
   image_scanning_configuration {
     scan_on_push = var.scan_on_push
   }
+
+  tags = var.tags
 }
 
 module "image" {
@@ -101,6 +107,7 @@ module "image" {
   cpu           = var.cpu
   memory        = var.memory
   storage       = var.storage
+  tags          = var.tags
 
   depends_on = [
     module.secrets
@@ -108,12 +115,11 @@ module "image" {
 }
 
 resource "aws_security_group" "service" {
-  name   = "${var.service_name}-task"
-  vpc_id = var.vpc_id
+  name        = "${var.service_name}-task"
+  vpc_id      = var.vpc_id
+  description = "Managed by OpenTofu"
 
-  tags = {
-    Name = "${var.service_name}-task"
-  }
+  tags = var.tags
 }
 
 resource "aws_security_group_rule" "egress" {
@@ -146,6 +152,8 @@ resource "aws_iam_role" "invoker" {
       },
     ]
   })
+
+  tags = var.tags
 }
 
 data "aws_iam_policy_document" "main" {
@@ -179,6 +187,8 @@ resource "aws_cloudwatch_event_rule" "schedule_trigger" {
   name                = "${var.service_name}-backup-trigger"
   schedule_expression = var.trigger.schedule_expression
   event_pattern       = var.trigger.event_pattern
+
+  tags = var.tags
 }
 
 resource "aws_cloudwatch_event_target" "schedule_trigger" {
@@ -203,3 +213,4 @@ resource "aws_cloudwatch_event_target" "schedule_trigger" {
 
   input = var.input
 }
+

@@ -16,17 +16,23 @@ module "secrets" {
 
   create_new_key  = true
   recovery_window = 0
+  tags            = var.tags
 }
 
 resource "aws_cloudwatch_log_group" "logs" {
   name = var.name
 
   retention_in_days = var.log_retention
+
+  tags = var.tags
 }
 
 resource "aws_security_group" "service" {
-  name   = "${var.name}-asg"
-  vpc_id = var.network.vpc
+  name        = "${var.name}-asg"
+  vpc_id      = var.network.vpc
+  description = "Managed by OpenTofu"
+
+  tags = var.tags
 }
 
 resource "aws_security_group_rule" "ingresses" {
@@ -135,10 +141,10 @@ resource "aws_launch_template" "image" {
   tag_specifications {
     resource_type = "instance"
 
-    tags = {
+    tags = merge(var.tags, {
       "Key" : "Name",
       Value : var.name
-    }
+    })
   }
 
   user_data = base64encode(join("\n", [
@@ -175,10 +181,14 @@ resource "aws_autoscaling_group" "cluster" {
     propagate_at_launch = true
   }
 
-  lifecycle {
-    ignore_changes = [
-      desired_capacity
-    ]
+  dynamic "tag" {
+    for_each = var.tags
+
+    content {
+      key                 = tag.key
+      value               = tag.value
+      propagate_at_launch = false
+    }
   }
 
   dynamic "tag" {
@@ -189,6 +199,12 @@ resource "aws_autoscaling_group" "cluster" {
       value               = tag.value
       propagate_at_launch = false
     }
+  }
+
+  lifecycle {
+    ignore_changes = [
+      desired_capacity
+    ]
   }
 
   depends_on = [
@@ -211,6 +227,7 @@ module "lb" {
   internal            = var.lb.internal
   deletion_protection = var.lb.deletion_protection
   port_mappings       = [for i in var.lb.port_mappings : merge(i, { target_type : "instance" })]
+  tags                = var.tags
 }
 
 resource "aws_autoscaling_attachment" "asg_lb" {

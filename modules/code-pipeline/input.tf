@@ -81,3 +81,10 @@ variable "permissions" {
   description = "Optional json string of permissions to add to the role"
   default     = null
 }
+
+variable "tags" {
+  type        = map(string)
+  description = "Default tags to apply to all resources in the module"
+  default = {
+  }
+}

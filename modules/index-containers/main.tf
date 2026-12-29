@@ -23,6 +23,7 @@ module "code_bucket" {
   source = "../s3-bucket"
 
   name = "${var.name}-${random_string.suffix.result}"
+  tags = var.tags
 }
 
 locals {
@@ -71,6 +72,8 @@ resource "aws_iam_role" "lambda_exec" {
       }
     ]
   })
+
+  tags = var.tags
 }
 
 # Attach basic execution policy for CloudWatch logs
@@ -117,6 +120,8 @@ resource "aws_lambda_function" "indexer" {
   source_code_hash = data.archive_file.lambda_zip.output_base64sha256
   timeout          = 900
   memory_size      = 1024
+
+  tags = var.tags
 }
 
 # EventBridge rule to trigger Lambda on ECR PUSH events
@@ -133,6 +138,8 @@ resource "aws_cloudwatch_event_rule" "ecr_trigger" {
       local.region
     ]
   })
+
+  tags = var.tags
 }
 
 resource "aws_lambda_permission" "allow_eventbridge" {

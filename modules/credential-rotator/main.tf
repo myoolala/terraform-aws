@@ -39,4 +39,5 @@ module "lambda" {
 
   secrets     = var.secrets
   permissions = var.permissions
+  tags        = var.tags
 }

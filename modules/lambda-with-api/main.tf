@@ -2,6 +2,8 @@ resource "aws_s3_bucket" "code_bucket" {
   count = var.make_new_bucket ? 1 : 0
 
   bucket = var.bucket_name
+
+  tags = var.tags
 }
 
 resource "aws_s3_bucket_acl" "code_bucket" {
@@ -21,6 +23,8 @@ module "lambda" {
   key              = var.bucket_key
   function_name    = var.lambda_name
 
+  tags = var.tags
+
   depends_on = [
     aws_s3_bucket.code_bucket
   ]
@@ -30,6 +34,8 @@ resource "aws_apigatewayv2_api" "gateway" {
   count         = var.create_new_gateway == true ? 1 : 0
   name          = "${var.lambda_name}_lambda_gw"
   protocol_type = var.protocol
+
+  tags = var.tags
 }
 
 resource "aws_apigatewayv2_stage" "lambda" {
@@ -55,6 +61,8 @@ resource "aws_apigatewayv2_stage" "lambda" {
       }
     )
   }
+
+  tags = var.tags
 }
 
 resource "aws_apigatewayv2_integration" "proxy" {
@@ -90,3 +98,4 @@ resource "aws_lambda_permission" "api_gw" {
 
   source_arn = "${var.create_new_gateway == true ? aws_apigatewayv2_api.gateway[0].execution_arn : var.gateway_arn}/*/*"
 }
+

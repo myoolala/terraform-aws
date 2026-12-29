@@ -20,6 +20,7 @@ module "artifacts" {
     algorithm = "aws:kms"
     key       = var.artifact_store.kms_key_arn
   }
+  tags = var.tags
 }
 
 locals {
@@ -53,6 +54,8 @@ resource "aws_iam_role" "codepipeline_role" {
 
   name               = "${var.name}-pipeline"
   assume_role_policy = data.aws_iam_policy_document.assume_role[0].json
+
+  tags = var.tags
 }
 
 data "aws_iam_policy_document" "codepipeline_policy" {
@@ -154,6 +157,7 @@ module "build_projects" {
     location_arn = local.artifacts_bucket_arn
     kms_key      = local.artifacts_bucket_kms_key
   }
+  tags = var.tags
   # artifact_store = {
   #   type = "CODEPIPELINE"
   # }
@@ -201,6 +205,8 @@ resource "aws_codepipeline" "this" {
       }
     }
   }
+
+  tags = var.tags
 
   depends_on = [
     module.artifacts,

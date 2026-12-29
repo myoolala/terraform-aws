@@ -56,3 +56,6 @@ To aid in development, the docker file is just a development container which ins
 | tfdocs | ==0.20.0 |
 | opentofu | ==1.10.6 |
 | terragrunt | ==0.91.5 |
+## Pi validation
+
+See the [repository knowledge base](docs/knowledge/index.md) and [local validation guide](docs/knowledge/testing.md). From the repository root, use `node .pi/policy/check.ts --dry-run` to preview affected checks.

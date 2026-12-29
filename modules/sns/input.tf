@@ -25,3 +25,10 @@ variable "policy" {
   description = "Policy to attach to the topic if applicable"
   default     = null
 }
+
+variable "tags" {
+  type        = map(string)
+  description = "Default tags to apply to all resources in the module"
+  default = {
+  }
+}

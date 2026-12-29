@@ -78,3 +78,10 @@ variable "secrets" {
   description = "List of secrets to attach to the service"
 }
 
+variable "tags" {
+  type        = map(string)
+  description = "Default tags to apply to all resources in the module"
+  default = {
+  }
+}
+

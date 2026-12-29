@@ -29,3 +29,10 @@ variable "public_access_block" {
   description = "Public access block config for the backup bucket"
   default     = {}
 }
+
+variable "tags" {
+  type        = map(string)
+  description = "Default tags to apply to all resources in the module"
+  default = {
+  }
+}

@@ -88,3 +88,10 @@ variable "endpoints" {
   type        = set(string)
   description = "List of endpoints to register to the lambda"
 }
+
+variable "tags" {
+  type        = map(string)
+  description = "Default tags to apply to all resources in the module"
+  default = {
+  }
+}

@@ -42,15 +42,16 @@ module "rds_instance_db" {
   }
   configs = {
     "default" = {
-      pg_name        = "test"
-      engine         = "postgres"
-      engine_version = "18.3"
-      pg_family      = "postgres18"
+      parameter_group_name   = "test"
+      engine                 = "postgres"
+      engine_version         = "18.3"
+      parameter_group_family = "postgres18"
     }
   }
   skip_final_snapshot = true
 }
 
 output "output" {
-  value = module.rds_instance_db
+  value     = module.rds_instance_db
+  sensitive = true
 }

@@ -39,6 +39,7 @@ No requirements.
 | <a name="input_message_retention_seconds"></a> [message\_retention\_seconds](#input\_message\_retention\_seconds) | Number of seconds Amazon SQS retains a message | `number` | `345600` | no |
 | <a name="input_policy"></a> [policy](#input\_policy) | Policy to attach to the topic if applicable | `string` | `null` | no |
 | <a name="input_receive_wait_time_seconds"></a> [receive\_wait\_time\_seconds](#input\_receive\_wait\_time\_seconds) | Time for which a ReceiveMessage call will wait for a message to arrive (long polling) before returning | `number` | `0` | no |
+| <a name="input_tags"></a> [tags](#input\_tags) | Default tags to apply to all resources in the module | `map(string)` | `{}` | no |
 | <a name="input_visibility_timeout_seconds"></a> [visibility\_timeout\_seconds](#input\_visibility\_timeout\_seconds) | Visibility timeout for the queue | `number` | `30` | no |
 
 ## Outputs

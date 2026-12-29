@@ -17,6 +17,7 @@ module "sg" {
 
   name   = "${var.name}-access"
   vpc_id = var.vpc_config.vpc_id
+  tags   = var.tags
 }
 
 locals {
@@ -44,6 +45,8 @@ data "aws_iam_policy_document" "assume_role" {
 resource "aws_iam_role" "main" {
   name               = "codebuild-${var.name}"
   assume_role_policy = data.aws_iam_policy_document.assume_role.json
+
+  tags = var.tags
 }
 
 data "aws_iam_policy_document" "main" {
@@ -214,5 +217,5 @@ resource "aws_codebuild_project" "main" {
     }
   }
 
-  tags = var.default_tags
+  tags = var.tags
 }

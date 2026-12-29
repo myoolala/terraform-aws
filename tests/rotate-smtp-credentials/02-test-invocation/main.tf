@@ -34,10 +34,10 @@ module "rotate_smtp" {
 
   name        = "smtp-credentials-rotator"
   iam_user    = aws_iam_user.smtp_user.name
-  ssm_parameter = [aws_ssm_parameter.smtp_ssm.name]
-  secretsmanager_secret = [aws_secretsmanager_secret.smtp_secret.arn]
-  sns_topic  = [aws_sns_topic.smtp_errors.arn]
-  permissions = null
+  ssm_parameter         = aws_ssm_parameter.smtp_ssm.name
+  secretsmanager_secret = aws_secretsmanager_secret.smtp_secret.arn
+  sns_topic             = aws_sns_topic.smtp_errors.arn
+  permissions           = null
 }
 
 # Trigger the Lambda via CloudWatch Events

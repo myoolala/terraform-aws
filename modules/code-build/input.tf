@@ -51,7 +51,7 @@ variable "vpc_config" {
   default     = null
 }
 
-variable "default_tags" {
+variable "tags" {
   type        = map(string)
   description = "Default tags to apply to resources"
   default = {

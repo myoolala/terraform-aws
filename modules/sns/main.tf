@@ -54,6 +54,7 @@ module "kms_key" {
   deletion_window_in_days = var.kms.deletion_window
   alias                   = "alias/${var.name}-sns"
   permissions             = data.aws_iam_policy_document.assume_role[0].json
+  tags                    = var.tags
 }
 
 ###################################################################################################
@@ -63,7 +64,10 @@ resource "aws_sns_topic" "topic" {
   name              = var.name
   kms_master_key_id = var.kms.key == "create" ? module.kms_key[0].key_id : var.kms.key
   display_name      = var.display_name
+
+  tags = var.tags
 }
+
 
 resource "aws_sns_topic_policy" "topic" {
   count = var.policy != null ? 1 : 0

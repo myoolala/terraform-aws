@@ -22,6 +22,7 @@ No requirements.
 | <a name="input_compatible_runtimes"></a> [compatible\_runtimes](#input\_compatible\_runtimes) | Allowed python versions to use | `list(string)` | <pre>[<br/>  "python3.6",<br/>  "python3.7",<br/>  "python3.8",<br/>  "python3.9",<br/>  "python3.10",<br/>  "python3.11",<br/>  "python3.12"<br/>]</pre> | no |
 | <a name="input_layer_name"></a> [layer\_name](#input\_layer\_name) | Name to give the lambda layer | `string` | `null` | no |
 | <a name="input_power_tools_version"></a> [power\_tools\_version](#input\_power\_tools\_version) | Version of power tools to use | `string` | `""` | no |
+| <a name="input_tags"></a> [tags](#input\_tags) | Default tags to apply to all resources in the module | `map(string)` | `{}` | no |
 
 ## Outputs
 

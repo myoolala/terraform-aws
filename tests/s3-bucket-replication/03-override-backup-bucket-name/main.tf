@@ -9,6 +9,10 @@ resource "random_string" "suffix" {
 module "source" {
   source = "../../../modules/s3-bucket"
   name   = "test-integration-${random_string.suffix.result}"
+
+  providers = {
+    aws = aws.primary
+  }
 }
 
 module "replication" {
@@ -16,6 +20,11 @@ module "replication" {
   source_bucket_name = module.source.id
   replication_mode   = "one-way"
   backup_bucket_name = "custom-backup-${random_string.suffix.result}"
+
+  providers = {
+    aws.primary = aws.primary
+    aws.backup  = aws.backup
+  }
 }
 
 provider "aws" {

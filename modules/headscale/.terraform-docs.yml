@@ -1,0 +1,96 @@
+# .terraform-docs.yml
+
+settings:
+  type: true
+
+sort:
+  enabled: true
+  by: required
+
+content: |-
+  # HeadScale lead server
+
+  Creates a headscale lead server as an EC2 autoscaling group with a single instance. The instance automatically installs headscale on startup, joins the tailnet, and optionally updates a Route53 DNS record to point to its public IP.
+
+  ## Requirements
+
+  - A HeadScale auth key (create at https://login.headscale.com/admin/settings/authkeys)
+  - A VPC with at least one available subnet
+  - Route53 hosted zone (only if using `dns` or legacy `domain_name`/`route53_zone_id` variables)
+
+  ## Usage
+
+  ### Using the new `dns` variable (recommended)
+
+  ```hcl
+  module "headscale_lead" {
+    source = "github.com/myoolala/terraform-aws//modules/headscale"
+
+    name               = "my-headscale-lead"
+    vpc_id             = var.vpc_id
+    subnet_id          = var.subnet_id
+    headscale_auth_key = var.headscale_auth_key
+    
+    dns = {
+      hosted_zone = var.route53_zone_id
+      fqdn        = "lead.example.com"
+    }
+    
+    tags = {
+      Environment = "production"
+    }
+  }
+  ```
+
+  ### Using the legacy `domain_name` and `route53_zone_id` variables
+
+  ```hcl
+  module "headscale_lead" {
+    source = "github.com/myoolala/terraform-aws//modules/headscale"
+
+    name               = "my-headscale-lead"
+    vpc_id             = var.vpc_id
+    subnet_id          = var.subnet_id
+    headscale_auth_key = var.headscale_auth_key
+    domain_name        = "lead.example.com"
+    route53_zone_id    = var.route53_zone_id
+    
+    tags = {
+      Environment = "production"
+    }
+  }
+  ```
+
+  ### Without DNS updates
+
+  ```hcl
+  module "headscale_lead" {
+    source = "github.com/myoolala/terraform-aws//modules/headscale"
+
+    name               = "my-headscale-lead"
+    vpc_id             = var.vpc_id
+    subnet_id          = var.subnet_id
+    headscale_auth_key = var.headscale_auth_key
+    # No dns or domain_name/route53_zone_id - no Route53 updates
+    
+    tags = {
+      Environment = "production"
+    }
+  }
+  ```
+
+  ## Notes
+
+  - The autoscaling group is configured with a desired capacity of 1, but can be temporarily scaled up/down as needed
+  - The instance will automatically re-register with HeadScale on every restart
+  - Route53 record is updated via the instance's user data script on first startup (when `dns` or legacy variables are provided)
+  - The new `dns` variable is preferred over the deprecated `domain_name` and `route53_zone_id` variables
+  - SSM Session Manager is used for instance access (no SSH access)
+
+  {{ .Providers }}
+
+  {{ .Requirements }}
+
+  {{ .Inputs }}
+
+  {{ .Outputs }}

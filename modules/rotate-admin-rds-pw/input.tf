@@ -66,3 +66,10 @@ variable "existing_code" {
   type        = string
   default     = null
 }
+
+variable "tags" {
+  type        = map(string)
+  description = "Default tags to apply to all resources in the module"
+  default = {
+  }
+}

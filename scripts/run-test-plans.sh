@@ -14,14 +14,19 @@ else
   TEST_ROOT="tests"
 fi
 
-# Resolve to absolute path relative to script location
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-TEST_ROOT_ABS="$(cd "$SCRIPT_DIR/../$TEST_ROOT" && pwd)"
-
-if [[ ! -d "$TEST_ROOT_ABS" ]]; then
-  echo "Error: specified folder '$TEST_ROOT' does not exist." >&2
-  exit 1
-fi
+# Operator-only plans. Keep caches and generated files out of the checkout.
+repo="$(cd "$(dirname "$0")/.." && pwd -P)"
+root="$(cd "$repo/$TEST_ROOT" && pwd -P)"
+case "$root" in
+  "$repo/tests"|"$repo/tests/"*) ;;
+  *) echo "Expected a directory under tests/" >&2; exit 2 ;;
+esac
+scratch=$(mktemp -d)
+trap 'rm -rf -- "$scratch"' EXIT
+cd "$repo"
+tar --exclude=.terraform --exclude=.terragrunt-cache --exclude='*.tfstate*' \
+  --exclude=node_modules --exclude='*.tfplan' -cf - modules tests | tar -xf - -C "$scratch"
+TEST_ROOT_ABS="$scratch/${root#"$repo/"}"
 
 # Find Terraform modules in the test root
 find "$TEST_ROOT_ABS" \
@@ -39,15 +44,11 @@ find "$TEST_ROOT_ABS" \
         cd "$dir"
 
         echo "Running terraform init..."
-        rm -r ./.terraform || true
-        rm .terraform.lock.hcl || true
         terraform init -input=false
 
         echo "Running terraform plan..."
         terraform plan -input=false
 
-        rm -r ./.terraform
-        rm .terraform.lock.hcl
     )
 
 done

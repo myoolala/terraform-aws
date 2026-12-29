@@ -16,6 +16,7 @@ module "results_bucket" {
   source = "../s3-bucket"
 
   name = "${var.name}-results-${local.acct}"
+  tags = var.tags
 }
 
 locals {
@@ -25,6 +26,8 @@ locals {
 
 resource "aws_glue_catalog_database" "this" {
   name = local.database_name
+
+  tags = var.tags
 }
 
 resource "aws_glue_catalog_table" "alb_access_logs" {
@@ -101,6 +104,8 @@ resource "aws_s3_object" "athena_results_prefix" {
   bucket  = local.results_bucket
   key     = "athena-results/${var.name}/"
   content = ""
+
+  tags = var.tags
 }
 
 resource "aws_athena_workgroup" "this" {
@@ -113,4 +118,6 @@ resource "aws_athena_workgroup" "this" {
       output_location = local.athena_results_location
     }
   }
+
+  tags = var.tags
 }

@@ -114,3 +114,10 @@ variable "additional_columns" {
   description = "Additional columns in order to match to the regex at the end of the main columns. Intention is to make adding columns easier"
   default     = []
 }
+
+variable "tags" {
+  type        = map(string)
+  description = "Default tags to apply to all resources in the module"
+  default = {
+  }
+}

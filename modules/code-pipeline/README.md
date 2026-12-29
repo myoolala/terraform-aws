@@ -75,6 +75,7 @@ No requirements.
 | <a name="input_artifact_store"></a> [artifact\_store](#input\_artifact\_store) | Artifact store to use with the pipeline if there is one | <pre>{<br/>  "create": false<br/>}</pre> | no |
 | <a name="input_iam_role"></a> [iam\_role](#input\_iam\_role) | Existing IAM role to use for the pipeline. Leave null to create one | `null` | no |
 | <a name="input_permissions"></a> [permissions](#input\_permissions) | Optional json string of permissions to add to the role | `null` | no |
+| <a name="input_tags"></a> [tags](#input\_tags) | Default tags to apply to all resources in the module | `{}` | no |
 
 ## Outputs
 

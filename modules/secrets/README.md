@@ -21,6 +21,7 @@ No requirements.
 | <a name="input_kms_key_id"></a> [kms\_key\_id](#input\_kms\_key\_id) | Name of the kms key to associate with the secrets | `string` | `"alias/aws/secretsmanager"` | no |
 | <a name="input_recovery_window"></a> [recovery\_window](#input\_recovery\_window) | Number of days, 0 to 30, to store a deleted secret in order to recover it | `number` | `7` | no |
 | <a name="input_secrets"></a> [secrets](#input\_secrets) | Map of secrets to store in aws secrets manager | `list(map(string))` | `[]` | no |
+| <a name="input_tags"></a> [tags](#input\_tags) | Default tags to apply to all resources in the module | `map(string)` | `{}` | no |
 
 ## Outputs
 

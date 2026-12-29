@@ -54,6 +54,7 @@ module "kms_key" {
   deletion_window_in_days = var.kms.deletion_window
   alias                   = "alias/${var.name}-sqs"
   permissions             = data.aws_iam_policy_document.this[0].json
+  tags                    = var.tags
 }
 
 ###################################################################################################
@@ -68,7 +69,10 @@ resource "aws_sqs_queue" "this" {
   receive_wait_time_seconds  = var.receive_wait_time_seconds
   visibility_timeout_seconds = var.visibility_timeout_seconds
   kms_master_key_id          = var.kms.key == "create" ? module.kms_key[0].key_arn : var.kms.key
+
+  tags = var.tags
 }
+
 
 resource "aws_sqs_queue_policy" "topic" {
   count = var.policy != null ? 1 : 0

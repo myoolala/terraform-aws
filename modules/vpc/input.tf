@@ -135,3 +135,10 @@ variable "flow_logs" {
     enabled = false
   }
 }
+
+variable "tags" {
+  type        = map(string)
+  description = "Default tags to apply to all resources in the module"
+  default = {
+  }
+}

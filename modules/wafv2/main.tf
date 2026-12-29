@@ -8,6 +8,8 @@ resource "aws_wafv2_ip_set" "ip" {
   scope              = var.scope
   ip_address_version = "IPV4"
   addresses          = each.value.addresses
+
+  tags = var.tags
 }
 
 # Web ACL
@@ -96,6 +98,8 @@ resource "aws_wafv2_web_acl" "this" {
       }
     }
   }
+
+  tags = var.tags
 }
 
 # Web ACL association with ALB if provided

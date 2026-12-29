@@ -70,7 +70,9 @@ module "start_stop" {
   timeout       = var.timeout
   handler       = "index.handler"
   schedule      = var.schedule
+  tags          = var.tags
 }
+
 
 resource "aws_cloudwatch_metric_alarm" "failed_to_start_stop" {
   count = length(var.sns_alert_topics) > 0 ? 1 : 0

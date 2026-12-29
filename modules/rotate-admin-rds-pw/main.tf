@@ -26,10 +26,6 @@ module "credential_rotator" {
   permissions            = var.permissions
   schedule               = var.schedule
   memory                 = 256
+  tags                   = var.tags
 }
 
-# Data source to fetch Lambda details for function_arn
-
-data "aws_lambda_function" "this" {
-  function_name = module.credential_rotator.lambda_function_name
-}

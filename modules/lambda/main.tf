@@ -10,7 +10,7 @@ locals {
 
 locals {
   has_input   = var.file_path != null || (var.bucket != null && var.key != null)
-  item_to_sha = var.file_path != null ? var.file_path : (local.has_input ? archive_file.source[0].output_path : null)
+  item_to_sha = var.file_path != null ? var.file_path : (local.has_input ? null : archive_file.source[0].output_path)
   runtime_map = {
     "nodejs20.x" = abspath("${path.module}/starter_code/index.mjs")
     "nodejs22.x" = abspath("${path.module}/starter_code/index.mjs")
@@ -22,6 +22,8 @@ resource "aws_cloudwatch_log_group" "logs" {
   name = "/aws/lambda/${aws_lambda_function.function.function_name}"
 
   retention_in_days = var.log_retention
+
+  tags = var.tags
 }
 
 resource "aws_iam_role" "lambda_exec" {
@@ -39,6 +41,8 @@ resource "aws_iam_role" "lambda_exec" {
       }
     ]
   })
+
+  tags = var.tags
 }
 
 data "aws_iam_policy_document" "perms" {
@@ -165,6 +169,8 @@ resource "aws_lambda_function" "function" {
       security_group_ids = var.vpc_config.security_group_ids
     }
   }
+
+  tags = var.tags
 
   depends_on = [
     aws_iam_role.lambda_exec,

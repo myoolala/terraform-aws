@@ -136,6 +136,7 @@ module "sg" {
 
   name   = "${var.lambda_name}-lambda-access"
   vpc_id = var.sg_config.vpc_id
+  tags   = var.tags
 }
 
 ########################################################################
@@ -227,4 +228,5 @@ module "lambda" {
     subnet_ids         = var.vpc_config.subnets
     security_group_ids = concat(var.vpc_config.sg_ids, module.sg[*].id)
   }
+  tags = var.tags
 }

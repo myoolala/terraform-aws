@@ -22,6 +22,7 @@ No requirements.
 | <a name="input_description"></a> [description](#input\_description) | Description for the new security group | `string` | `"Managed by OpenTofu"` | no |
 | <a name="input_egresses"></a> [egresses](#input\_egresses) | List of egress rules to attach in an inline method without ruining everyone's day | <pre>list(object({<br/>    from_port                = number<br/>    to_port                  = number<br/>    description              = optional(string, "Managed by OpenTofu")<br/>    protocol                 = string<br/>    source_security_group_id = optional(string, null)<br/>    cidr_blocks              = optional(list(string), null)<br/>  }))</pre> | <pre>[<br/>  {<br/>    "cidr_blocks": [<br/>      "0.0.0.0/0"<br/>    ],<br/>    "from_port": 0,<br/>    "protocol": "-1",<br/>    "to_port": 0<br/>  }<br/>]</pre> | no |
 | <a name="input_ingresses"></a> [ingresses](#input\_ingresses) | List of ingress rules to attach in an inline method without ruining everyone's day | <pre>list(object({<br/>    from_port                = number<br/>    to_port                  = number<br/>    description              = optional(string, "Managed by OpenTofu")<br/>    protocol                 = string<br/>    source_security_group_id = optional(string, null)<br/>    cidr_blocks              = optional(list(string), null)<br/>  }))</pre> | `[]` | no |
+| <a name="input_tags"></a> [tags](#input\_tags) | Default tags to apply to all resources in the module | `map(string)` | `{}` | no |
 
 ## Outputs
 

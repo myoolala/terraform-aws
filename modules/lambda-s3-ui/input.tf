@@ -92,3 +92,10 @@ variable "auto_gzip_compress" {
   description = "Have the lambda return a GZIP'd compressed payload back to the load balancer. This is most ideal for large dependency files that exceed 1MB"
   default     = true
 }
+
+variable "tags" {
+  type        = map(string)
+  description = "Default tags to apply to all resources in the module"
+  default = {
+  }
+}

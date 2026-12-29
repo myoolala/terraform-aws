@@ -5,13 +5,18 @@ module "secrets" {
 
   create_new_key  = true
   recovery_window = 0
+  tags            = var.tags
 }
+
 
 resource "aws_s3_bucket" "code_bucket" {
   count = var.make_new_lambda_bucket ? 1 : 0
 
   bucket = var.api_code_bucket_name
+
+  tags = var.tags
 }
+
 
 resource "aws_s3_bucket_acl" "code_bucket" {
   count  = var.make_new_lambda_bucket ? 1 : 0
@@ -20,16 +25,23 @@ resource "aws_s3_bucket_acl" "code_bucket" {
   acl = "private"
 }
 
+
 resource "aws_apigatewayv2_api" "gateway" {
   name          = "${var.service_name}_lambda_gw"
   protocol_type = var.protocol
+
+  tags = var.tags
 }
+
 
 resource "aws_cloudwatch_log_group" "api_gw" {
   name = "/aws/api_gw/${aws_apigatewayv2_api.gateway.name}"
 
   retention_in_days = 7
+
+  tags = var.tags
 }
+
 
 module "backend" {
   for_each = var.function_configs
@@ -52,6 +64,7 @@ module "backend" {
   gateway_id         = aws_apigatewayv2_api.gateway.id
   gateway_arn        = aws_apigatewayv2_api.gateway.arn
   api_log_group      = aws_cloudwatch_log_group.api_gw.arn
+  tags               = var.tags
 
   depends_on = [
     module.secrets,
@@ -59,6 +72,7 @@ module "backend" {
     aws_apigatewayv2_api.gateway
   ]
 }
+
 
 resource "aws_lambda_permission" "api_gw" {
   for_each = var.function_configs
@@ -73,6 +87,7 @@ resource "aws_lambda_permission" "api_gw" {
     module.backend
   ]
 }
+
 
 module "frontend_and_cache" {
   source = "../s3-site"
@@ -95,4 +110,5 @@ module "frontend_and_cache" {
       stage_name   = "/${stage.stage_name}"
     }
   ]
+  tags = var.tags
 }

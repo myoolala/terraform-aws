@@ -66,6 +66,7 @@ No requirements.
 | <a name="input_public"></a> [public](#input\_public) | Make the vpc accessible from the internet | `bool` | `false` | no |
 | <a name="input_secondary_ipv4_cidrs"></a> [secondary\_ipv4\_cidrs](#input\_secondary\_ipv4\_cidrs) | Additional IPV4 CIDR's to add to the vpc | `list(string)` | `[]` | no |
 | <a name="input_secondary_ipv6_cidrs"></a> [secondary\_ipv6\_cidrs](#input\_secondary\_ipv6\_cidrs) | Additional IPV6 CIDR's to add to the vpc | `list(string)` | `[]` | no |
+| <a name="input_tags"></a> [tags](#input\_tags) | Default tags to apply to all resources in the module | `map(string)` | `{}` | no |
 
 ## Outputs
 

@@ -32,6 +32,7 @@ No requirements.
 | <a name="input_permissions"></a> [permissions](#input\_permissions) | Additional permissions the lambda will need | `map(any)` | `null` | no |
 | <a name="input_protocol"></a> [protocol](#input\_protocol) | Protocol for the lambda api | `string` | `"HTTP"` | no |
 | <a name="input_secrets"></a> [secrets](#input\_secrets) | List of secrets and associated kms keys the lambda will need access to | <pre>object({<br/>    arns     = list(string)<br/>    kms_keys = list(string)<br/>  })</pre> | <pre>{<br/>  "arns": [],<br/>  "kms_keys": []<br/>}</pre> | no |
+| <a name="input_tags"></a> [tags](#input\_tags) | Default tags to apply to all resources in the module | `map(string)` | `{}` | no |
 
 ## Outputs
 

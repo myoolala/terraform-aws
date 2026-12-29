@@ -45,3 +45,10 @@ variable "default_intelligent_tiering" {
   description = "Should the bucket default to intelligent storage for all objects by default"
   default     = true
 }
+
+variable "tags" {
+  type        = map(string)
+  description = "Default tags to apply to all resources in the module"
+  default = {
+  }
+}

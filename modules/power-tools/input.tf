@@ -21,3 +21,10 @@ variable "layer_name" {
   description = "Name to give the lambda layer"
   default     = null
 }
+
+variable "tags" {
+  type        = map(string)
+  description = "Default tags to apply to all resources in the module"
+  default = {
+  }
+}
